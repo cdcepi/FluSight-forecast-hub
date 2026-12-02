@@ -1,0 +1,20 @@
+team_name: "Miutrix"
+team_abbr: "Miutrix"
+model_name: "Draft_01"
+model_abbr: "Draft_01"
+model_version: "0.4"
+model_contributors: [
+  {
+    "name": "Ruoyan Hu",
+    "affiliation": "University of British Columbia",
+    "email": "huruoyan20031116@outlook.com"
+  }
+]
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "Weekly confirmed influenza hospital admissions (totalconfflunewadm) from the NHSN Weekly Hospital Respiratory Data, as provided in the FluSight hub target data."
+methods: "Gradient-boosted quantile regression (LightGBM) on fourth-root transformed rates, pooled across locations and bagged over seasons, following UMass Flusion GBQR; flat-line fallback."
+methods_long: "A single LightGBM quantile regression model (one fit per quantile level) is trained on all locations together, so information is shared across locations through pooled training; spatial correlation between locations is not modeled explicitly. Following the UMass Flusion GBQR design (reichlab/idmodels), weekly admissions are converted to rates per 100k, transformed as (rate + 0.75^4 + 0.01)^(1/4), and scaled and centered per location using in-season statistics. The model predicts the change in this transformed value from the latest week to 1-4 weeks ahead. Features: current level, lags, trailing Taylor-polynomial level/slope/curvature coefficients, rolling means, season week, weeks to Christmas, log population and location. Training uses NHSN data from August 2022 onward, as available at forecast time, excluding the May-October 2024 voluntary-reporting period. Uncertainty: quantiles come directly from the quantile models; predictions are bagged over 20 random subsets of location-seasons and combined by the median, sorted to avoid crossing and back-transformed. They are then recalibrated on the log scale: for target weeks ending Dec 10 - Jan 20 at locations not already declining, a shift and a widening of the upper tail (about 2-3x, lower tail never narrowed) fitted to minimize WIS on past seasons' forecasts are applied, because past holiday weeks were systematically under-predicted; other weeks are widened by 10% around the median and shifted up 7.5% for the typical upward revision of the newest week. Horizon -1 repeats the latest observation. Values are rounded to integers and capped at 1.5 times the location's highest weekly count on record and at the hub plausibility bound. If the model fails, or the newest week is missing, a flat-line model on the log scale (median = latest count, quantiles from pooled historical log changes) is used instead."
+ensemble_of_models: false
+ensemble_of_hub_models: false
+website_url: "https://github.com/RYMIU/FluSight-forecast-hub"
