@@ -826,7 +826,7 @@ reference_date,target,horizon,target_end_date,location,output_type,output_type_i
 2026-12-05,wk inc flu hosp,3,2026-12-26,10,quantile,0.9,586.89
 2026-12-05,wk inc flu hosp,3,2026-12-26,10,quantile,0.95,1429.84
 2026-12-05,wk inc flu hosp,3,2026-12-26,10,quantile,0.975,2713.63
-2026-12-05,wk inc flu hosp,3,2026-12-26,10,quantile,0.99,9262.76
+2026-12-05,wk inc flu hosp,3,2026-12-26,10,quantile,0.99,5259.58
 2026-12-05,wk inc flu hosp,0,2026-12-05,11,quantile,0.01,6.06
 2026-12-05,wk inc flu hosp,0,2026-12-05,11,quantile,0.025,6.06
 2026-12-05,wk inc flu hosp,0,2026-12-05,11,quantile,0.05,10.43
