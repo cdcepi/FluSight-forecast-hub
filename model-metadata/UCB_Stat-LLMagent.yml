@@ -1,0 +1,42 @@
+team_name: "UC Berkeley Statistics"
+team_abbr: "UCB_Stat"
+model_name: "LLM forecasting agent (Qwen, tool use)"
+model_abbr: "LLMagent"
+model_version: "0.1.0"
+model_contributors: [
+  {
+    "name": "Chase Mathis",
+    "affiliation": "University of California, Berkeley",
+    "email": "cmathis@berkeley.edu"
+  }
+]
+website_url: "https://chasehmathis.github.io/flu-forecasting-llm"
+repo_url: "https://github.com/chasehmathis/flu-forecasting-llm"
+license: "CC-BY-4.0"
+designated_model: false
+methods: "A locally served Qwen LLM agent uses tools (NHSN data, simple statistical models, other FluSight forecasts, web and PubMed search) and then writes all 23 quantiles itself."
+data_inputs: "NHSN weekly influenza hospital admissions (data.cdc.gov); ILINet weighted %ILI (Delphi Epidata); other teams' FluSight forecasts for the same reference date, as posted in this hub at forecast time; web search results and fetched pages; PubMed abstracts."
+methods_long: "Each week, a locally served open-weights LLM (Qwen3.8-27B on vLLM,
+  temperature 0.3) runs a tool-use loop of at most 22 tool calls, then submits a
+  forecast. The tools give it NHSN admissions and ILINet data; five statistical
+  models it can fit on demand (persistence, linear trend, damped log-linear
+  growth, seasonal analog and gradient-boosted trees), each with backtest scores
+  and backtest-based intervals; the forecasts that other FluSight teams have
+  posted in this hub for the same reference date at forecast time; web search,
+  web pages and PubMed; and a calculator.
+
+  The prompt tells the agent to anchor on a mechanical forecast, compare it with
+  the other teams' forecasts, and move away from the anchor only for a reason it
+  writes down. The agent gives all 23 quantile levels for each horizon itself.
+  The harness then makes them monotone and non-negative and changes nothing
+  else. Uncertainty comes from the agent's own judgment, informed by the
+  backtest intervals and the spread of the hub forecasts. Each location is
+  forecast separately, with no spatial correlation. The forecast runs on
+  Wednesday afternoon (Pacific time), after the NHSN release. Because the
+  temperature is above zero, a re-run can give a different forecast.
+
+  Because the agent reads other hub models' forecasts, this model is not
+  independent of them, and so it is not designated for the ensemble."
+ensemble_of_models: true
+ensemble_of_hub_models: true
+backfill_adjustment: "No explicit correction. The agent is told that the most recent NHSN weeks are provisional and tend to revise upward, and it may account for this in its judgment."
