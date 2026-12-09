@@ -1,0 +1,24 @@
+team_name: "AAdeoye"
+team_abbr: "AAdeoye"
+model_name: "Phenomenological growth model ensemble"
+model_abbr: "GrowthModels"
+model_version: "1.1"
+model_contributors: [
+  {
+    "name": "Adekunle Adeoye",
+    "affiliation": "Independent researcher (M.S. Mathematics, Georgia State University)",
+    "email": "adeoyeadekunle608@gmail.com",
+    "orcid": "0009-0006-6442-2992"
+  }
+]
+website_url: "https://github.com/Hachievers/flusight-growthmodels"
+repo_url: "https://github.com/Hachievers/flusight-growthmodels"
+license: "CC-BY-4.0"
+designated_model: false
+baseline_model: false
+designated_targets: ["wk inc flu hosp"]
+data_inputs: "NHSN weekly laboratory-confirmed influenza hospital admissions (FluSight target data)"
+methods: "Growth-model ensemble (generalized logistic, Richards, Gompertz; last 10 weeks; bootstrap) pooled 50/50 with a flat log-scale baseline."
+methods_long: "For each location, three phenomenological growth models (generalized logistic growth model, Richards model, Gompertz model) are fitted by nonlinear least squares to the most recent 10 weeks of NHSN weekly laboratory-confirmed influenza hospital admissions, with cumulative incidence before the calibration window (season-to-date from August 1) held fixed as the initial condition. Uncertainty is quantified by a parametric bootstrap: observations are resampled from the fitted curve under a normal error structure, each model is refitted, projected trajectories are rescaled so that they start from the last observed level, and forecasts are simulated forward with observation noise. Bootstrap samples from the three models are pooled with equal weight, and the pooled growth-model samples are combined 50/50 with samples from a flat log-scale random-walk baseline; quantiles are taken from the combined distribution. The hybrid was chosen after retrospective evaluation on the 2025-26 season, in which the growth models alone performed poorly near the epidemic peak. Locations are modelled independently (no spatial correlation). No backfill adjustment. If all three models fail to fit, only the baseline is used. The approach follows the phenomenological forecasting framework of Chowell and colleagues (GrowthPredict and QuantDiffForecast toolboxes); this is an independent Python implementation."
+ensemble_of_models: true
+ensemble_of_hub_models: false

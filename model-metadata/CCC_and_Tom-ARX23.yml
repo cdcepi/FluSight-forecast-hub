@@ -1,8 +1,8 @@
 team_name: "CCC and Tom"
 team_abbr: "CCC_and_Tom"
-model_name: "Average of ARX23 and selected-input quantile ARs"
+model_name: "Average of ARX23, selected-input quantile ARs and a fine-tuned Chronos-2"
 model_abbr: "ARX23"
-model_version: "2.1"
+model_version: "2.2"
 model_contributors: [
   {
     "name": "Tom Mitchell",
@@ -15,9 +15,28 @@ repo_url: "https://github.com/tommmitchell/fl-hosp-forecasting"
 license: "CC-BY-4.0"
 designated_model: true
 designated_targets: ["wk inc flu hosp"]
-data_inputs: "Weekly confirmed influenza hospital admissions (NHSN, the target); percent of emergency department visits with influenza (NSSP), in the location and averaged over adjacent states; Sleep Cycle nightly cough data (percent of users with 10 or more coughs in the night; published by the Delphi group under CC BY-NC 4.0); COVID-19 share of outpatient insurance claims; weekly confirmed COVID-19 hospital admissions (NHSN); outpatient influenza-like-illness percentage (ILINet). All retrieved as published at forecast time through the Delphi Epidata API."
-methods: "States: quantile average, half each, of our earlier ARX23 forecast and pooled quantile ARs with selected inputs (ED visits, cough, claims). National: sum of the state quantiles."
+data_inputs: "Weekly confirmed influenza hospital admissions (NHSN, the target); percent of emergency department visits with influenza (NSSP), in the location and averaged over adjacent states; Sleep Cycle nightly cough data (percent of users with 10 or more coughs in the night; published by the Delphi group under CC BY-NC 4.0); COVID-19 share of outpatient insurance claims; weekly confirmed COVID-19 hospital admissions (NHSN); outpatient influenza-like-illness percentage (ILINet). All retrieved as published at forecast time through the Delphi Epidata API. Since version 2.2 also CDC FluSurv-NET weekly laboratory-confirmed influenza hospitalization rates (13 states, seasons 2005/06 to 2025/26), used only to fine-tune the Chronos-2 component before the season."
+methods: "States: quantile average, a third each, of ARX23, pooled quantile ARs with selected inputs, and Chronos-2 fine-tuned on NHSN and FluSurv-NET with the same inputs. National: sum of states."
 methods_long: "
+  MODIFIED 2026-12-05 (version 2.2). From the forecast with this reference
+  date on, each state forecast is the average, a third each, taken separately
+  for every location, horizon and quantile level, of (a) the version 1.0
+  forecast, (b) the selected-input forecast described below, and (c) a
+  forecast from Chronos-2 (amazon/chronos-2, a pretrained time-series
+  foundation model), fine-tuned with LoRA (rank 8) on log(admissions + 1) of
+  all 52 locations from the 2022/23 season on and on CDC FluSurv-NET weekly
+  hospitalization rates of 13 states from 2005/06 on, half of the training
+  examples from each source. The five inputs of model 1 below are given to
+  Chronos-2 as past covariates, for the 40 states and DC and, where they
+  exist, for the FluSurv-NET states. The Chronos-2 component is retrained
+  every week on the admissions and inputs published at forecast time
+  (FluSurv-NET through the 2025/26 season; 400 steps; the average of two
+  training runs; if a week's retraining fails, the most recent weights are
+  used), and forecasts from the same data: the 41
+  locations of model 1 together with their inputs and the other 11 each alone
+  from admissions only. Where (c) has no forecast for a location, the average
+  of (a) and (b) is used. The weights are fixed; nothing about them is fitted.
+  The national forecast remains the sum of the 52 location forecasts.
   MODIFIED 2026-11-28 (version 2.1). From the forecast with this reference
   date on, the national forecast is the sum of the submitted forecasts for the
   50 states, DC and Puerto Rico, taken separately at each horizon and quantile

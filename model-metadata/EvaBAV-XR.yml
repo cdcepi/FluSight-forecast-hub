@@ -1,0 +1,16 @@
+team_name: Eva BAV
+team_abbr: EvaBAV
+model_name: Eva BAV XR
+model_abbr: XR
+model_contributors:
+- name: Aleksandr Beliaev
+  affiliation: Independent researcher (Eva BAV project)
+  email: nikimarooo@gmail.com
+license: CC-BY-4.0
+methods: 'Pretrained open-source neural time-series model applied to each location''s target series without additional training.'
+methods_long: A pretrained open-source neural time-series forecasting model (Apache-2.0 licence) is applied to each location's weekly influenza hospital admissions series without additional training or covariates. The model's nine quantiles (0.1 to 0.9) are interpolated to the hub quantile levels on the normal scale; the outer tails (0.01-0.05 and 0.95-0.99) are extended assuming normal tails. Quantiles are sorted to be non-decreasing and rounded to whole numbers. Only the hub's target data are used.
+designated_model: true
+ensemble_of_models: false
+ensemble_of_hub_models: false
+data_inputs: NHSN weekly influenza hospital admissions (hub target data only)
+website_url: https://eva.bav.lt/
