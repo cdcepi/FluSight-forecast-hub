@@ -13,4 +13,4 @@ designated_model: true
 ensemble_of_models: false
 ensemble_of_hub_models: false
 data_inputs: NHSN weekly influenza hospital admissions (hub target data only)
-website_url: ''
+website_url: https://eva.bav.lt/
