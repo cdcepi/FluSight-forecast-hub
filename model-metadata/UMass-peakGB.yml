@@ -2,7 +2,7 @@ team_name: "UMass-Amherst"
 team_abbr: "UMass"
 model_name: "Gradient-boosted models of the seasonal peak"
 model_abbr: "peakGB"
-model_version: "1.0"
+model_version: "1.1"
 model_contributors: [
   {
     "name": "Nicholas Reich",
@@ -27,7 +27,7 @@ methods_long: "
    2. Synchrony and burden features: how far other locations are along in the same season, e.g. the median level relative to their maxima and the fraction that appear past their peak, and cumulative incidence to date relative to the location's earlier seasons.
    3. Holiday-week features: indicators for Christmas and New Year weeks.
 
-  Peak size is predicted by modeling the outcome z = log((peak + eps) / (M + eps)), the remaining log growth of the running maximum M of the season to date (eps is a small source-specific constant). This parameterization makes the model scale-free, allowing it to be trained on several data sources together. For this model, we run LightGBM quantile regressions (pinball loss) for quantiles of z. The model for peak size uses the core and synchrony/burden features.
+  Peak size is predicted by modeling the outcome z = log((peak + eps) / (M + eps)), the remaining log growth of the running maximum M of the season to date (eps is a small source-specific constant). This parameterization makes the model scale-free, allowing it to be trained on several data sources together. For this model, we run LightGBM quantile regressions (pinball loss) for quantiles of z. The model for peak size uses the core and synchrony/burden features. From the 2026-12-12 forecast on, the models for quantile levels above 0.5 start boosting from the median of z in the training data rather than from their own unconditional quantile, with learning rate 0.1, so that the upper quantiles shrink toward the running maximum once the season has peaked.
   
   Peak timing is modeled as a class: already peaked, peak in 1, 2, ..., 12 weeks, or later. The 'later' probability is spread over the remaining window weeks in proportion to the historical (kernel-smoothed) distribution of peak weeks, and the 'already peaked' probability goes to the week of the current maximum. For this model, we run a LightGBM multiclass classifier. The model for peak timing uses the core and holiday features. Every peak-week probability is floored at 1e-4.
 
@@ -36,7 +36,7 @@ methods_long: "
   Spatial correlation is not modeled explicitly. Locations share one model for each target, and the national and synchrony features carry information from other locations into each location's forecast.
 
   Code: idmodels (Python), module idmodels.peak, https://github.com/reichlab/idmodels."
-backfill_adjustment: "The 10 most recent weeks of NHSN data are revised by simulation. Revision vectors (the ratios final / as-published for the 10 newest weeks of a past release, kept together for each release and location) are estimated from all NHSN releases available on the forecast date, grouped by the size of the newest reported count, and resampled 200 times for each location. The models are applied to these 200 plausible final versions of the current season, peak-week probabilities are averaged over them and peak-size quantiles are taken from the pooled samples."
+backfill_adjustment: "The 20 most recent weeks of NHSN data are revised by simulation (10 weeks before the 2026-12-12 forecast). Revision vectors (the ratios final / as-published for the 20 newest weeks of a past release, kept together for each release and location) are estimated from all NHSN releases available on the forecast date, grouped by the size of the newest reported count, and resampled 200 times for each location. The models are applied to these 200 plausible final versions of the current season, peak-week probabilities are averaged over them and peak-size quantiles are taken from the pooled samples."
 ensemble_of_models: false
 ensemble_of_hub_models: false
 repo_url: https://github.com/reichlab/idmodels/tree/peak-models
