@@ -2,7 +2,7 @@ team_name: "UMass-Amherst"
 team_abbr: "UMass"
 model_name: "Ensemble of time series models"
 model_abbr: "flusion"
-model_version: "1.3"
+model_version: "1.4"
 model_contributors: [
   {
     "name": "Evan Ray",
@@ -33,6 +33,25 @@ designated_model: true
 methods: "Ensemble of statistical and machine learning time series models with spatial correlation."
 data_inputs: "Weekly incident flu hospitalizations from NHSN, hospitalizations from FluSurv-NET, outpatient ILI from ILINet, and emergency department visits from NSSP."
 methods_long: "
+  2026/27 season (v1.4, implemented 2026-12-05):
+  Two independently produced forecasts, row-bound into one submission file, each target handled
+  separately. Changed from v1.3: the AR(6) model below replaces WISAR6_fourthroot_adaptive_t in
+  the hosp ensemble; the ED-visits model is unchanged.
+   1. wk inc flu hosp: an equally weighted quantile average of the GBQR 3-source spatial model
+      (state-level forecasts, directional wave spatial features), with GBQR 3-source (no spatial
+      features) substituted for the US-level forecast, and AR6_fP_tP_cal_xm1_slsp, a Bayesian
+      AR(6) model on the fourth-root scale with AR coefficients and Fourier seasonality
+      (2 harmonics) shared across locations, holiday effects for the week before Christmas week and
+      the Christmas and New Year's weeks (shared across locations), and an innovation standard
+      deviation that depends on the previous week's level. The GBQR models use NHSN as the main
+      source, with FluSurv-NET and ILINet as supplementary; the AR(6) model uses NHSN only.
+   2. wk inc flu prop ed visits: a standalone gradient boosting quantile regression model (not
+      blended with anything) with NSSP emergency department visit data as the main source, and
+      NHSN, ILINet, and FluSurv-NET as supplementary sources. When unavailable for a reference
+      date, the submission contains the hosp-target forecast alone.
+  Produced end-to-end (all four component fits plus the ensemble and row-bind) by a single
+  pipeline; see reichlab/forecast-sandbox-2025-2026's src/gbqr_3src_spatial_ar6xm1.
+
   2026/27 season (v1.3, implemented 2026-10-17; corrects v1.2's description, no methods change
   from v1.2):
   Two independently produced forecasts, row-bound into one submission file, each target handled

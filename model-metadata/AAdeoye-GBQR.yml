@@ -1,0 +1,24 @@
+team_name: "AAdeoye"
+team_abbr: "AAdeoye"
+model_name: "Pooled gradient-boosted quantile regression"
+model_abbr: "GBQR"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Adekunle Adeoye",
+    "affiliation": "Independent researcher (M.S. Mathematics, Georgia State University)",
+    "email": "adeoyeadekunle608@gmail.com",
+    "orcid": "0009-0006-6442-2992"
+  }
+]
+website_url: "https://github.com/Hachievers/flusight-growthmodels"
+repo_url: "https://github.com/Hachievers/flusight-growthmodels"
+license: "CC-BY-4.0"
+designated_model: true
+baseline_model: false
+designated_targets: ["wk inc flu hosp"]
+data_inputs: "NHSN weekly laboratory-confirmed influenza hospital admissions; NSSP share of emergency department visits due to influenza (both from FluSight target data); location populations"
+methods: "LightGBM quantile regression pooled across locations and seasons, predicting change in log admission rate from recent hospital and ED trajectories."
+methods_long: "One gradient-boosted quantile regression model (LightGBM, one fit per quantile level) is trained across all locations and all past seasons available in the FluSight target data (from February 2022). The outcome is the change in log weekly admissions per 100,000 between the last observed week and the target week (1 to 5 weeks ahead). Features: current log admission rate and its 1-, 2- and 3-week changes; log share of ED visits due to influenza and its 1- and 2-week changes; the same level and change features for the national series; distance below the season-to-date peak; week of season; and forecast step. Predicted quantiles of the change are added to the current log rate, converted back to counts with location populations, and sorted to remove quantile crossing. Training uses only data available at forecast time. A retrospective evaluation on real-time data snapshots (hub time-series vintages) for the 2024-25 and 2025-26 seasons is reported in the repository."
+ensemble_of_models: false
+ensemble_of_hub_models: false

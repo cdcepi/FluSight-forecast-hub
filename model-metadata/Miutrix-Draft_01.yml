@@ -1,0 +1,20 @@
+team_name: "Miutrix"
+team_abbr: "Miutrix"
+model_name: "Draft_01"
+model_abbr: "Draft_01"
+model_version: "0.5"
+model_contributors: [
+  {
+    "name": "Ruoyan Hu",
+    "affiliation": "University of British Columbia",
+    "email": "huruoyan20031116@outlook.com"
+  }
+]
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "Weekly confirmed influenza hospital admissions (totalconfflunewadm) from the NHSN Weekly Hospital Respiratory Data, as provided in the FluSight hub target data. Historical CDC ILINet (ILI %) and FluSurv-NET hospitalization rates are used as additional training data only."
+methods: "Equal-weight ensemble of two LightGBM quantile regression models (UMass Flusion GBQR design), one also trained on ILINet/FluSurv-NET history with national trend features; recalibrated."
+methods_long: "An equal-weight ensemble (mean of log-scale quantiles) of two gradient-boosted quantile regression models (LightGBM, one fit per quantile level), both following the UMass Flusion GBQR design (reichlab/idmodels). Each is trained on all locations together, so information is shared across locations through pooled training; the second model also gives every location the national (US) level and trend features of the same week, so a state whose newest week looks flat (often an incomplete first report) can borrow the national signal. Spatial correlation between locations is not modeled otherwise. Weekly admissions are converted to rates per 100k, transformed as (rate + 0.75^4 + 0.01)^(1/4), and scaled and centered per location and data source using in-season statistics. The models predict the change in this transformed value from the latest week to 1-4 weeks ahead. Features: current level, lags, trailing Taylor-polynomial level/slope/curvature coefficients, rolling means, season week, weeks to Christmas, log population and location. Training uses NHSN data from August 2022 onward, as available at forecast time, excluding the May-October 2024 voluntary-reporting period; the second model is also trained on historical ILINet (unweighted state ILI %, 1997/98-2022/23) and FluSurv-NET rates (2010/11-2022/23) as separate series, pandemic seasons dropped. Forecasts are made from NHSN data only. Uncertainty: quantiles come directly from the quantile models; each model is bagged over 7 random subsets of location-seasons and combined by the median, sorted to avoid crossing and back-transformed. The ensemble is then recalibrated on the log scale: for target weeks ending Dec 10 - Jan 20 at locations not already declining, in forecasts whose latest data week ends by Dec 31, a shift and a widening of the upper tail (about 1.8-2.35x, lower tail never narrowed) fitted to minimize WIS on past seasons' forecasts are applied, because past holiday weeks were systematically under-predicted from those origins (from the New Year week on, past forecasts were already too high, so no holiday shift is used); other weeks and origins are widened by 10% around the median and shifted up 7.5% for the typical upward revision of the newest week. Horizon -1 repeats the latest observation. Values are rounded to integers and capped at 1.5 times the location's highest weekly count on record and at the hub plausibility bound. If the ensemble fails, the NHSN-only GBQR (20 bags) with the same kind of post-processing is used, and if that fails or the newest week is missing, a flat-line model on the log scale (median = latest count, quantiles from pooled historical log changes)."
+ensemble_of_models: true
+ensemble_of_hub_models: false
+website_url: "https://github.com/RYMIU/FluSight-forecast-hub"
