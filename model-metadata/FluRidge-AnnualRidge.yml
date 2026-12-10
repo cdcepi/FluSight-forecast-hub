@@ -1,0 +1,19 @@
+team_name: FluRidge
+team_abbr: FluRidge
+model_name: FluRidge
+model_abbr: AnnualRidge
+model_contributors:
+- name: Alex Thiery
+  affiliation: National University of Singapore
+  email: a.h.thiery@gmail.com
+license: CC-BY-4.0
+designated_model: true
+data_inputs: Public CDC influenza hospitalization and syndromic surveillance data.
+methods: Regularized regression with empirical predictive uncertainty.
+methods_long: Forecasts use regularized regression with information available at the
+  forecast issue time. Regression coefficients are shared across locations; spatial
+  dependence is not explicitly modeled. Predictive quantiles are estimated from historical
+  out-of-sample forecast errors.
+ensemble_of_models: false
+ensemble_of_hub_models: false
+website_url: https://alexxthiery.github.io/
