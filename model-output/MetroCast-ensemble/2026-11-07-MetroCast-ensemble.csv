@@ -4326,7 +4326,7 @@ reference_date,target,horizon,target_end_date,location,output_type,output_type_i
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,quantile,0.9,0.0838992918958013
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,quantile,0.95,0.09960261777245774
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,quantile,0.975,0.15202383611717013
-2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,quantile,0.99,0.18304041326046028
+2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,quantile,0.99,0.18294891327619586
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S1,0.07836870104074478
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S10,0.003100000089034438
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S100,0.15615906630044948
@@ -4335,7 +4335,7 @@ reference_date,target,horizon,target_end_date,location,output_type,output_type_i
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S13,0.003100000089034438
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S14,0.003100000089034438
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S15,0.11870913952589035
-2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S16,0.2591499984264374
+2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S16,0.25
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S17,0.032714
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S18,0.035494
 2026-11-07,wk inc flu prop ed visits,3,2026-11-28,37,sample,S19,0.024193
