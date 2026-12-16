@@ -2,7 +2,7 @@ team_name: "Matthew Tsim"
 team_abbr: "MTsim"
 model_name: "FluCast"
 model_abbr: "FluCast"
-model_version: "0.3"
+model_version: "0.4"
 model_contributors:
   - name: "Matthew Tsim"
     affiliation: "Independent"
@@ -12,7 +12,7 @@ repo_url: "https://github.com/matthewtsim/FluSight-forecast-hub"
 license: "CC-BY-4.0"
 designated_model: true
 data_inputs: "Weekly incident influenza hospital admissions and the influenza share of emergency department visits from the FluSight Hub."
-methods: "Pooled negative binomial regression with volatility-dependent dispersion, a shrinking-error streak adjustment and December adjustments for reporting revisions and upper quantiles."
-methods_long: "The model fits weekly influenza hospital admissions jointly across locations using recent admissions, emergency department influenza activity, seasonal and holiday indicators, and historical surge flags. It estimates dispersion by horizon and recent admissions growth volatility. A separate adjustment shifts predicted quantiles when three consecutive archived nowcast errors share a sign and shrink in magnitude. The correction uses their signed sum and a horizon-specific ridge regression trained on mature outcomes. For December target weeks, a separate fit adjusts recent admissions inputs using historical reporting revisions by location and lag, partially pooled across jurisdictions. After streak correction, upper quantile distances from the median on the log(1 + count) scale are multiplied by 1.35. National forecasts use the national data series."
+methods: "Pooled negative binomial regression trained on Wednesday data releases, with volatility-dependent dispersion and interval adjustments."
+methods_long: "The model uses Wednesday releases of hospital admissions and emergency department influenza activity through the previous Saturday, along with seasonal and holiday indicators and historical surge flags. Dispersion varies with forecast horizon and recent admissions growth volatility. A separate correction shifts quantiles when three consecutive archived nowcast errors share a sign and shrink in magnitude. For December target weeks, a separate fit adjusts for admissions reporting revisions and widens upper quantiles. The final export scales log(1 + count) quantile distances from the median by 0.8 nationally. For states and territories it uses 0.9 within the middle 80 percent and tapers to the original 95 percent bounds. The final interval adjustment preserves the forecast medians."
 ensemble_of_models: false
 ensemble_of_hub_models: false
