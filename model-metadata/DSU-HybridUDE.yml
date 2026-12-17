@@ -1,0 +1,24 @@
+team_name: "Delaware State University"
+team_abbr: "DSU"
+model_name: "Hybrid SIR neural-network model"
+model_abbr: "HybridUDE"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Onyekachi Williams",
+    "affiliation": "Delaware State University",
+    "email": "onyekachiwilliams63@gmail.com"
+  }
+]
+website_url: "https://onyekachiwilliams.com"
+repo_url: "https://github.com/Onyekachiwill/flu-hybrid-sir-nn-paper"
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "NHSN weekly confirmed influenza hospital admissions (target-data/target-hospital-admissions.csv from this hub)"
+methods: "SIR model whose transmission rate is adjusted by a bounded neural network of the epidemic state and season; negative binomial likelihood; random walk on log transmission."
+methods_long: "For each jurisdiction separately, an SIR model is fitted to the last 20 weeks of reported admissions. The transmission rate is beta0*exp(g(f(z))), where f is a small neural network (two hidden layers of 16 tanh units) of the susceptible fraction, log prevalence and seasonal phase, and g bounds the multiplier to [exp(-2), exp(2)]. The system is integrated with a positivity-preserving exponential Euler scheme with daily steps. Expected admissions are a scaled weekly incidence plus a background term, with a negative binomial observation model. Parameters are estimated by penalized maximum likelihood (Adam, 8 random restarts weighted by likelihood). Forecast uncertainty combines the negative binomial noise, the restart mixture and a Gaussian random walk (sd 0.4 per week) on the log transmission rate over the forecast horizon. Spatial correlation is not modeled. No backfill adjustment is made. The configuration was fixed on the 2024-25 season and evaluated retrospectively on 2025-26 before this submission."
+ensemble_of_models: false
+ensemble_of_hub_models: false
+backfill_adjustment: "None"
+baseline_model: false
+designated_targets: ["wk inc flu hosp"]
