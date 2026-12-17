@@ -11,6 +11,7 @@ model_contributors: [
   }
 ]
 website_url: "https://onyekachiwilliams.com"
+repo_url: "https://github.com/Onyekachiwill/flu-hybrid-sir-nn-paper"
 license: "CC-BY-4.0"
 designated_model: false
 data_inputs: "NHSN weekly confirmed influenza hospital admissions (target-data/target-hospital-admissions.csv from this hub)"
