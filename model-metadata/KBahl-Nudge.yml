@@ -1,0 +1,15 @@
+team_name: "KBahl"
+team_abbr: "KBahl"
+model_name: "Nudge: pooled quantile GBM with bias tracker"
+model_abbr: "Nudge"
+model_contributors: [{"name": "Karan Bahl", "affiliation": "Independent researcher", "email": "bahl.karan02@gmail.com"}]
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "Each week: only this hub's target data (weekly NHSN admissions). Training also uses archived as-reported HHS admissions (Delphi Epidata), ILI+ 2010-20 and FluSurv-NET."
+methods: "LightGBM quantile regression pooled over all jurisdictions, flu and COVID-19, with an online tracker that corrects recent forecast bias."
+methods_long: "Pooled LightGBM quantile regression: one model is trained on every jurisdiction and on influenza and COVID-19 together, and predicts the log change in weekly admissions at 1 to 4 weeks past the last observed week. Inputs are the per-capita level, recent growth and acceleration, position relative to the recent peak and trough, growth in neighbouring states and nationally, season, holiday weeks and data age. Training data are as-reported (vintage) hospital admissions where archived, reconstructed 2020-21 series, and historical influenza series (ILI+ for 2010-20 and FluSurv-NET). The model is refit every 28 days using only labels public at the time. Four versions are averaged on the quantile scale: with and without seasonal inputs, each on a log and a fourth-root scale. An online quantile tracker, pooled over locations, then shifts each quantile by horizon using the errors of past forecasts once their outcomes are published. Spatial information enters only through neighbouring-state and national growth. The model was frozen on 2026-11-30."
+ensemble_of_models: true
+ensemble_of_hub_models: false
+website_url: "https://github.com/kbahl19/KBahl-Nudge"
+designated_targets: ["wk inc flu hosp"]
+model_version: "1.0"
