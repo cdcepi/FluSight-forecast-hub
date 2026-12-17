@@ -1,0 +1,47 @@
+team_name: Neal Krishna
+team_abbr: nkrishna
+model_name: Weekly Influenza Forecast Ensemble
+model_abbr: weekly
+model_contributors:
+  - name: Neal Krishna
+    affiliation: University of Connecticut School of Medicine
+    email: nkrishna@uchc.edu
+license: CC-BY-4.0
+designated_model: true
+data_inputs: >-
+  Weekly NHSN influenza admissions, NSSP shares of emergency department
+  visits with an influenza discharge diagnosis and jurisdiction populations
+  from FluSight. Additional inputs include hospital reporting coverage and
+  capacity, ED reporting status, historical FluView outpatient activity,
+  influenza test positivity and visit volume, U.S. Census population centers,
+  NOAA temperature normals and calendar dates.
+methods: >-
+  A horizon-specific ensemble combines statistical, tree and neural models
+  of weekly influenza admissions and the share of emergency department visits
+  with an influenza discharge diagnosis.
+methods_long: >-
+  Version 2.0 adds emergency department visit forecasts and expands the
+  admissions ensemble before its first weekly submission. Components learn
+  from recent changes in both measures, past seasonal patterns and holiday
+  timing. Pooled models share information across jurisdictions using regional
+  and national summaries, geographic distance and climate normals. The
+  ensemble pools quantiles on the log(1 + admissions) and square-root
+  visit-share scales with weights that vary by target and horizon. Component
+  disagreement affects interval width. National admissions combine a direct
+  forecast with correlated draws from local distributions and approximately
+  match the sum of local means. Earlier seasons inform holiday adjustments.
+  Outputs are marginal quantiles for each location, week and measure. The
+  upper ED quantiles are bounded by the hub limit of 0.25.
+  AI tools assisted with development and analysis. This is an independent
+  contribution.
+ensemble_of_models: true
+ensemble_of_hub_models: false
+website_url: https://github.com/nealkr/nkrishna-weekly
+model_version: "2.0"
+backfill_adjustment: >-
+  Estimate revisions to the two most recent admission counts from previous
+  releases, hospital participation and capacity measures. For emergency
+  department visits, treat zeros flagged as unavailable by CDC as missing,
+  screen prolonged runs of zeros, estimate missing recent observations where
+  supported and widen intervals for reporting delays.
+designated_targets: ["wk inc flu hosp", "wk inc flu prop ed visits"]

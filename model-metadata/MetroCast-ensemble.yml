@@ -2,7 +2,7 @@ team_name: "MetroCast"
 team_abbr: "MetroCast"
 model_name: "Ensemble models using flu-metrocast forecast submissions"
 model_abbr: "ensemble"
-model_version: "1.0"
+model_version: "2.0"
 model_contributors: [
   {
     "name": "Dongah Kim",
@@ -17,9 +17,9 @@ model_contributors: [
 ]
 license: "CC-BY-4.0"
 designated_model: true
-data_inputs: "Using latest_data.csv from MetroCast Hub.  ILI NYC ED Visits, we exclude two seasons (20/21 and 21/22) and partial from the 19/20 season (removing data after March 2020)"
-methods: "An equally weighted mean ensemble that takes the mean at each quantile level of all eligible forecasts."
-methods_long: "An equally weighted mean ensemble that takes the mean at each quantile level of all eligible forecasts."
+data_inputs: "Eligible sample-based forecast submissions to the Flu MetroCast Hub for influenza-related emergency department visits and influenza hospital admissions."
+methods: "An equally weighted linear pool of complete forecast trajectories from eligible models submitted to the Flu MetroCast Hub."
+methods_long: "The ensemble is constructed using an equally weighted linear pool of sample trajectories from eligible component models using the hubEnsembles R package. Only complete trajectories covering all required forecast horizons are included. For each target and location, 100 sample trajectories are generated while preserving temporal dependence across forecast horizons. For FluSight submissions, state-level trajectories are extracted from the MetroCast short-term ensemble, and the required 23 quantiles are calculated directly from the predictive samples at each forecast horizon. Emergency department visit percentages are converted to proportions, and hospital admission forecasts are expressed as integer counts. Hospital admission forecasts are currently submitted for California only."
 ensemble_of_models: true
 ensemble_of_hub_models: true
 website_url: "https://hubverse-org.github.io/hubEnsembles/articles/hubEnsembles.html"
