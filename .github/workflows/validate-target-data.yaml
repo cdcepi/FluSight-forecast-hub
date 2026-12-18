@@ -11,8 +11,6 @@ on:
     paths:
       - 'target-data/time-series.*'
       - 'target-data/time-series/**'
-      - 'target-data/oracle-output.*'
-      - 'target-data/oracle-output/**'
       - '!**/README'
       - '!**/README.*'
       - '!**/readme'
