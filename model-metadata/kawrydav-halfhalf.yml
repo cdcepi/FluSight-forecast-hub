@@ -1,0 +1,23 @@
+team_name: "David Kawrykow"
+team_abbr: "kawrydav"
+model_name: "Half regression, half trees"
+model_abbr: "halfhalf"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "David Kawrykow",
+    "affiliation": "Independent",
+    "email": "kawrydav@gmail.com"
+  }
+]
+website_url: "https://github.com/kawrydav/flusight-locale-models"
+repo_url: "https://github.com/kawrydav/flusight-locale-models"
+license: "CC-BY-4.0"
+designated_model: true
+designated_targets: ["wk inc flu hosp"]
+data_inputs: "NHSN weekly confirmed influenza hospital admissions and NSSP percent of emergency department visits due to influenza (FluSight target data, all past releases); NASA POWER daily temperature and humidity."
+methods: "Average of two models of log growth in admissions, pooled across states: a ridge regression shrunk toward shared weights, and gradient-boosted trees with a per-state adjustment."
+methods_long: "Each location's forecast is the average of two models that predict the change in log admissions at each horizon from recent admissions growth and level, national growth, time of year, and ED visit growth, level and its ratio to admissions. (1) A ridge regression whose weights start from weights learned on all states together and are pulled toward each state's own past. (2) LightGBM trees trained on all states pooled, plus temperature and humidity anomalies near each state's population center, followed by a per-state ridge adjustment. Quantiles come from the spread of each model's past errors (for the trees, errors on seasons left out of training). New York uses only its own past in the regression half; the national forecast is a regression on national data alone. Model choices were made by backtesting on the data as released at the time. Spatial correlation enters only through pooling and the national growth clue."
+backfill_adjustment: "The newest week's first-reported admissions are raised to an estimate of their final value, using the typical log revision across all states, or a state's own where it has differed consistently (at least 3 standard errors, at least 20 settled weeks)."
+ensemble_of_models: true
+ensemble_of_hub_models: false
