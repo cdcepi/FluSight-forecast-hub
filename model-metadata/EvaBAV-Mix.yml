@@ -1,0 +1,16 @@
+team_name: Eva BAV
+team_abbr: EvaBAV
+model_name: Eva BAV Mix
+model_abbr: Mix
+model_contributors:
+- name: Aleksandr Beliaev
+  affiliation: Independent researcher (Eva BAV project)
+  email: nikimarooo@gmail.com
+license: CC-BY-4.0
+methods: 'Weighted quantile average of a gradient-boosted quantile model with covariates and two pretrained neural time-series models.'
+methods_long: "Quantile (Vincentized) average of three component forecasts with fixed weights chosen on the 2025-26 season: (1) 0.60 - a gradient-boosted quantile regression model (LightGBM) for the change in log weekly admissions, trained each week only on data available on the submission date, with covariates: recent admissions level and growth (state and national), ED visit percentage for influenza and its growth, clinical laboratory percent positive, weekly mean temperature and absolute humidity, week of season and a holiday indicator; (2) 0.25 and (3) 0.15 - two pretrained open-source neural time-series models applied to each location's admissions series without additional training. The national (US) forecast uses components (2) and (3) only. Quantiles are sorted to be non-decreasing and rounded to whole numbers."
+designated_model: true
+ensemble_of_models: true
+ensemble_of_hub_models: false
+data_inputs: NHSN weekly influenza hospital admissions (hub target data, as-of versions); NSSP ED visit percentage for influenza and NREVSS clinical laboratory percent positive (as-of versions via Delphi Epidata); ERA5 daily temperature and relative humidity (via Open-Meteo)
+website_url: https://eva.bav.lt/
