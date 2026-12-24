@@ -1,4 +1,4 @@
 ### 🧪 Validation Results
-✅ **FluSight-baseline/2026-12-19-FluSight-baseline.csv** passed validation.
-✅ **FluSight-base_seasonal/2026-12-19-FluSight-base_seasonal.csv** passed validation.
-✅ **FluSight-equal_cat/2026-12-19-FluSight-equal_cat.csv** passed validation.
+✅ **FluSight-baseline/2026-12-26-FluSight-baseline.csv** passed validation.
+✅ **FluSight-base_seasonal/2026-12-26-FluSight-base_seasonal.csv** passed validation.
+✅ **FluSight-equal_cat/2026-12-26-FluSight-equal_cat.csv** passed validation.
