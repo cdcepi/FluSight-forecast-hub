@@ -1,0 +1,22 @@
+team_name: "YHat Labs"
+team_abbr: "YHatLabs"
+model_name: "Chakra"
+model_abbr: "Chakra"
+model_contributors: [
+  {
+    "name": "Shubham Agrawal",
+    "affiliation": "YHat Labs",
+    "email": "shubham@yhatlabs.com"
+  }
+]
+license: "CC-BY-4.0"
+designated_model: true
+data_inputs: "NHSN weekly confirmed influenza hospital admissions and NSSP percent of emergency department visits due to influenza, both from the FluSight target data."
+methods: "ChakraTab, YHat Labs' tabular foundation model, predicts quantiles of the log change in admissions from recent level, growth, season stage and ED visit share, pooled across locations."
+methods_long: "Each week we fit ChakraTab, YHat Labs' tabular foundation model, as a quantile regression on one table pooled across all 53 locations. A row is a location, a forecast origin week and a horizon (1 to 4 weeks after the last observed week). The target is the change in log(1 + admissions) from the origin week to the target week. Features: the horizon; log admissions per 100k population; the change in log admissions over the last 1, 2 and 4 weeks; how far admissions are below the season's maximum so far; the week of the season; the log percent of emergency department visits due to influenza and its 1- and 2-week change. Training rows are all origins from October 2022 on (September to May) whose target week is observed in the current data release. The model predicts the 23 quantiles of the log change directly, and these are mapped back to counts, so uncertainty comes from conditional quantiles learned from past changes across all locations and seasons. Locations share information through the pooled per-capita features; spatial correlation is not modelled explicitly, and the national forecast is made like the state forecasts rather than as their sum."
+ensemble_of_models: false
+ensemble_of_hub_models: false
+website_url: "https://yhatlabs.com"
+model_version: "1.0"
+backfill_adjustment: "None."
+designated_targets: ["wk inc flu hosp"]
