@@ -1,8 +1,8 @@
 team_name: "David Kawrykow"
 team_abbr: "kawrydav"
-model_name: "Half regression, half trees"
+model_name: "Weighted blend of regressions and trees"
 model_abbr: "halfhalf"
-model_version: "1.0"
+model_version: "2.0"
 model_contributors: [
   {
     "name": "David Kawrykow",
@@ -16,8 +16,8 @@ license: "CC-BY-4.0"
 designated_model: true
 designated_targets: ["wk inc flu hosp"]
 data_inputs: "NHSN weekly confirmed influenza hospital admissions and NSSP percent of emergency department visits due to influenza (FluSight target data, all past releases); NASA POWER daily temperature and humidity; Open-Meteo humidity forecast for the week ending on the reference date."
-methods: "Average of two models of log growth in admissions, pooled across states: a ridge regression shrunk toward shared weights, and gradient-boosted trees with a per-state adjustment."
-methods_long: "Each location's forecast is the average of two models that predict the change in log admissions at each horizon from recent admissions growth and level, national growth, time of year, and ED visit growth, level and its ratio to admissions. (1) A ridge regression whose weights start from weights learned on all states together and are pulled toward each state's own past. (2) LightGBM trees trained on all states pooled, plus temperature and humidity anomalies near each state's population center and the forecast humidity anomaly for the week ending on the reference date (Open-Meteo), followed by a per-state ridge adjustment. Quantiles come from the spread of each model's past errors (for the trees, errors on seasons left out of training). New York uses only its own past in the regression half; the national forecast is a regression on national data alone. Model choices were made by backtesting on the data as released at the time. Spatial correlation enters only through pooling and the national growth clue."
+methods: "Quantile-by-quantile weighted average of five models of log growth in admissions (two ridge regressions, gradient-boosted trees, quantile trees, flat line), weights fitted on past-season backtests."
+methods_long: "Every model predicts the change in log admissions at each horizon from recent admissions growth and level, national growth, time of year, and ED visit growth, level, ratio to admissions and running season total; the tree models also use temperature and humidity anomalies near each state's population center and the forecast humidity anomaly for the week ending on the reference date (Open-Meteo). The forecast for each state averages, quantile by quantile, five models: (a) a ridge regression on the location's own past; (b) a ridge regression whose weights start from weights learned on all states and are pulled toward each state's own past; (c) LightGBM trees trained on all states pooled with a per-state ridge adjustment, quantiles from errors on held-out seasons; (d) LightGBM quantile trees, one per quantile level, trained on all states pooled; (e) a flat line (latest week) with quantiles from past changes pooled across states. Weights (0.12, 0.23, 0.10, 0.46, 0.09) were fitted on backtests of the 2023-24 to 2025-26 seasons using the data as released at the time, and are fixed. The national forecast is a regression on national data alone. ED visit share forecasts come from the average of (b) and (c) (own past (a) for New York and California). Until the 2026-12-26 round this model was the average of (b) and (c) only; that model continues as kawrydav-hh_orig."
 backfill_adjustment: "The newest week's first-reported admissions are raised to an estimate of their final value, using the typical log revision across all states, or a state's own where it has differed consistently (at least 3 standard errors, at least 20 settled weeks)."
 ensemble_of_models: true
 ensemble_of_hub_models: false
