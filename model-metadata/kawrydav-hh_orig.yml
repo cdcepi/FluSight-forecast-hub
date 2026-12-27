@@ -1,0 +1,22 @@
+team_name: "David Kawrykow"
+team_abbr: "kawrydav"
+model_name: "Half regression, half trees"
+model_abbr: "hh_orig"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "David Kawrykow",
+    "affiliation": "Independent",
+    "email": "kawrydav@gmail.com"
+  }
+]
+website_url: "https://github.com/kawrydav/flusight-locale-models"
+repo_url: "https://github.com/kawrydav/flusight-locale-models"
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "NHSN weekly confirmed influenza hospital admissions and NSSP percent of emergency department visits due to influenza (FluSight target data, all past releases); NASA POWER daily temperature and humidity; Open-Meteo humidity forecast for the week ending on the reference date."
+methods: "Average of two models of log growth in admissions, pooled across states: a ridge regression shrunk toward shared weights, and gradient-boosted trees with a per-state adjustment."
+methods_long: "Every model predicts the change in log admissions at each horizon from recent admissions growth and level, national growth, time of year, and ED visit growth, level, ratio to admissions and running season total; the tree models also use temperature and humidity anomalies near each state's population center and the forecast humidity anomaly for the week ending on the reference date (Open-Meteo). Each location's forecast is the average of (1) a ridge regression whose weights start from weights learned on all states and are pulled toward each state's own past (own past only for New York and California) and (2) LightGBM trees trained on all states pooled, followed by a per-state ridge adjustment. Quantiles come from the spread of each model's past errors (for the trees, errors on seasons left out of training). The national forecast is a regression on national data alone. This is the method sent as kawrydav-halfhalf until the 2026-12-26 round."
+backfill_adjustment: "The newest week's first-reported admissions are raised to an estimate of their final value, using the typical log revision across all states, or a state's own where it has differed consistently (at least 3 standard errors, at least 20 settled weeks)."
+ensemble_of_models: true
+ensemble_of_hub_models: false
