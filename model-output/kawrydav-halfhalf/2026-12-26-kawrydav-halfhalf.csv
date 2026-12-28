@@ -7680,7 +7680,7 @@ reference_date,target,horizon,location,target_end_date,output_type,output_type_i
 2026-12-26,wk inc flu prop ed visits,1,35,2027-01-02,quantile,0.9,0.140443
 2026-12-26,wk inc flu prop ed visits,1,35,2027-01-02,quantile,0.95,0.168883
 2026-12-26,wk inc flu prop ed visits,1,35,2027-01-02,quantile,0.975,0.220695
-2026-12-26,wk inc flu prop ed visits,1,35,2027-01-02,quantile,0.99,0.27577
+2026-12-26,wk inc flu prop ed visits,1,35,2027-01-02,quantile,0.99,0.25
 2026-12-26,wk inc flu prop ed visits,2,35,2027-01-09,quantile,0.01,0.01585
 2026-12-26,wk inc flu prop ed visits,2,35,2027-01-09,quantile,0.025,0.022694
 2026-12-26,wk inc flu prop ed visits,2,35,2027-01-09,quantile,0.05,0.031053
