@@ -1,0 +1,21 @@
+team_name: "ZhangZhenFa"
+team_abbr: "B01Team"
+model_name: "B01 K1 log-ratio persistence"
+model_abbr: "B01K1"
+model_contributors:
+  - name: "ZhangZhenFa"
+    affiliation: "Independent Researcher"
+    email: "26724168@qq.com"
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "CDC NHSN weekly influenza hospital admissions via FluSight Hub target-data; no additional data inputs."
+methods: "K1 log-ratio persistence / K2 damped trend with frozen pooled residual quantiles; 23 quantiles; 53 locations; h=0..3."
+methods_long: "K1: anchor y(r-7) multiplied by exp(pooled empirical quantiles of log(y(t+s)/y(t)), s=h+1, training cutoff 2026-10-03). K2: anchor times exp(phi_h*log(y(r-7)/y(r-14)) + pooled residual quantiles), phi=(0.5,0.5,0.25,0.25). No spatial correlation; uncertainty from pooled empirical quantiles; integer rounding half-up."
+ensemble_of_models: false
+ensemble_of_hub_models: false
+website_url: "https://osf.io/7mx8t/"
+model_version: "1.0"
+repo_url: "https://github.com/zlone98/FluSight-forecast-hub"
+citation: "B-01 prospective preregistration (OSF: https://osf.io/7mx8t/, DOI: 10.17605/OSF.IO/7MX8T)"
+backfill_adjustment: "None; forecasts use the Hub target-data snapshot available at submission time."
+baseline_model: false
