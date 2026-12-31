@@ -1,0 +1,20 @@
+team_name: "Mittal"
+team_abbr: "Mittal"
+model_name: "Ridge and extra-trees quantile average"
+model_abbr: "RidgeTrees"
+model_version: "1.0"
+model_contributors: [
+  {
+    "name": "Advitya Mittal",
+    "affiliation": "Independent",
+    "email": "advityamittal@gmail.com"
+  }
+]
+website_url: "https://github.com/advityamittal"
+license: "CC-BY-4.0"
+designated_model: false
+data_inputs: "Weekly incident flu hospitalizations from NHSN (hub target data, as published each week)."
+methods: "Equal-weight quantile average of a pooled ridge regression and an extra-trees quantile forest on scaled fourth-root admission rates."
+methods_long: "Admissions are turned into fourth-root rates per 100k and scaled by location. Both models predict the change from the last observed week using recent levels and changes, the average state trend and the week of the season, trained on all locations together and on weeks from the same part of past seasons. The 23 quantiles are averaged and the intervals widened by 15% on the square-root scale. National forecasts are modelled directly. No adjustment for backfill or holidays."
+ensemble_of_models: true
+ensemble_of_hub_models: false
